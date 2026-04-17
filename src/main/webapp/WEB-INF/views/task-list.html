@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>DS Cong viec</title>
+</head>
+<body>
+<h2>Danh sach cong viec</h2>
+<a th:href="@{/tasks/new}">Them cong viec moi</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tieu de</th>
+        <th>Deadline</th>
+        <th>Do uu tien</th>
+    </tr>
+
+    <tr th:each="task : ${tasks}">
+        <td th:text="${task.id}"></td>
+        <td th:text="${task.title}"></td>
+        <td th:text="${task.deadline}"></td>
+        <td th:text="${task.priority}"></td>
+    </tr>
+</table>
+</body>
+</html>

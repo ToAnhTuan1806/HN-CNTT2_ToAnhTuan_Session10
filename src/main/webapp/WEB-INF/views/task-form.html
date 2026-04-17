@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .error{
+            color: red
+        }
+        </style>
+</head>
+<body>
+<h2>Them cong viec</h2>
+<form th:action="@{/tasks/add}" th:object="${taskItem}" method="post">
+    <div>
+        <label>Tieu de:</label>
+        <input type="text" th:field="*{title}">
+        <p class="error" th:if="${#fields.hasErrors('title')}"
+           th:errors="*{title}"></p>
+    </div>
+
+    <div>
+        <label>Deadline:</label>
+        <input type="date" th:field="*{deadline}">
+        <p class="error" th:if="${#fields.hasErrors('deadline')}"
+           th:errors="*{deadline}"></p>
+    </div>
+
+    <div>
+        <label>Do uu tien:</label>
+        <select th:field="*{priority}">
+            <option value="">Chon</option>
+            <option value="HIGH">HIGH</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="LOW">LOW</option>
+        </select>
+        <p class="error" th:if="${#fields.hasErrors('priority')}"
+           th:errors="*{priority}"></p>
+    </div>
+
+    <button type="submit">Luu</button>
+</form>
+</body>
+</html>
